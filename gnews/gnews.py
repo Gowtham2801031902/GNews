@@ -1,3 +1,5 @@
+from typing import List, Dict, Optional, Union, Any
+import datetime
 import logging
 import urllib.request
 import datetime
@@ -15,10 +17,28 @@ logging.basicConfig(format='%(asctime)s - %(message)s', level=logging.INFO,
 logger = logging.getLogger(__name__)
 
 
-class GNews:
-    def __init__(self, language="en", country="US", max_results=100, period=None, start_date=None, end_date=None,
-                 exclude_websites=None, proxy=None):
-        """
+def __init__(
+    self,
+    language: str = "en",
+    country: str = "US",
+    max_results: int = 100,
+    period: Optional[str] = None,
+    start_date: Optional[Union[datetime.datetime, tuple]] = None,
+    end_date: Optional[Union[datetime.datetime, tuple]] = None,
+    exclude_websites: Optional[List[str]] = None,
+    proxy: Optional[Dict[str, str]] = None,
+    enable_sentiment: bool = False  # 👈 new optional argument
+):
+    self.language = language
+    self.country = country
+    self.max_results = max_results
+    self.period = period
+    self.start_date = start_date
+    self.end_date = end_date
+    self.exclude_websites = exclude_websites
+    self.proxy = proxy
+    self.enable_sentiment = enable_sentiment  # 👈 store the flag
+
         (optional parameters)
         :param language: The language in which to return results, defaults to en (optional)
         :param country: The country code of the country you want to get headlines for, defaults to US
